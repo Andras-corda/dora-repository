@@ -1,0 +1,15 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minecraft:item/potion_overlay",
+    "layer1": "minecraft:item/splash_potion"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "dora:wisteria_scent": 1
+      },
+      "model": "dora:item/wisteria_scent_splash_potion"
+    }
+  ]
+}

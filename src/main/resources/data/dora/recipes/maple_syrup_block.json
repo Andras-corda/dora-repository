@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SS",
+    "SS"
+  ],
+  "key": {
+    "S": {
+      "item": "dora:maple_syrup"
+    }
+  },
+  "result": {
+    "item": "dora:maple_syrup_block"
+  }
+}

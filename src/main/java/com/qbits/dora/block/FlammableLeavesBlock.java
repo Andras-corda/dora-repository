@@ -15,6 +15,8 @@ import java.util.function.Supplier;
 
 public class FlammableLeavesBlock extends LeavesBlock {
     private static final int FALL_CHANCE = 10;
+    private static final int RAIN_FALL_CHANCE = 4;
+    private static final int STORM_FALL_CHANCE = 2;
 
     @Nullable
     private Supplier<? extends ParticleOptions> fallingLeaf;
@@ -31,7 +33,11 @@ public class FlammableLeavesBlock extends LeavesBlock {
     @Override
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
         super.animateTick(state, level, pos, random);
-        if (fallingLeaf == null || random.nextInt(FALL_CHANCE) != 0) {
+        if (fallingLeaf == null) {
+            return;
+        }
+        int chance = level.isThundering() ? STORM_FALL_CHANCE : level.isRaining() ? RAIN_FALL_CHANCE : FALL_CHANCE;
+        if (random.nextInt(chance) != 0) {
             return;
         }
         BlockPos below = pos.below();

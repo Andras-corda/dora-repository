@@ -18,8 +18,7 @@ public class ModParticles {
     public static final RegistryObject<SimpleParticleType> ENGLISH_OAK_LEAF = fallingLeaf("english_oak_leaf");
     public static final RegistryObject<SimpleParticleType> AUTUMN_LEAF = fallingLeaf("autumn_leaf");
 
-    // public static final RegistryObject<SimpleParticleType> WISTORIA_PETAL = fallingLeaf("wistoria_petal");
-
+    public static final RegistryObject<SimpleParticleType> WISTERIA_PETAL = fallingLeaf("wisteria_petal");
 
     private static RegistryObject<SimpleParticleType> fallingLeaf(String name) {
         RegistryObject<SimpleParticleType> type = PARTICLES.register(name, () -> new SimpleParticleType(false));

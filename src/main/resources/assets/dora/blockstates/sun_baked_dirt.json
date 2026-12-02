@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "dora:block/sun_baked_dirt"
+      },
+      {
+        "model": "dora:block/sun_baked_dirt",
+        "y": 90
+      },
+      {
+        "model": "dora:block/sun_baked_dirt",
+        "y": 180
+      },
+      {
+        "model": "dora:block/sun_baked_dirt",
+        "y": 270
+      }
+    ]
+  }
+}

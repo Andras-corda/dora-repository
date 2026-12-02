@@ -32,17 +32,24 @@ public class ModCreativeTabs {
         take(builder, remaining, name -> name.contains("maple") && !name.equals("maple_syrup"));
         take(builder, remaining, name -> name.contains("english_oak"));
         take(builder, remaining, name -> name.contains("willow"));
-        take(builder, remaining, name -> !isPumpkin(name) && !isSpring(name));
+        take(builder, remaining, name -> !isPumpkin(name) && !isSpring(name) && !isSummer(name));
 
         builder.separator("pumpkin_field");
         take(builder, remaining, ModCreativeTabs::isPumpkin);
 
         builder.separator("spring");
         take(builder, remaining, ModCreativeTabs::isSpring);
+
+        builder.separator("summer");
+        take(builder, remaining, ModCreativeTabs::isSummer);
+    }
+
+    private static boolean isSummer(String name) {
+        return name.equals("sun_baked_dirt") || name.contains("spinifex") || name.equals("round_cactus") || name.equals("aloe_vera");
     }
 
     private static boolean isPumpkin(String name) {
-        return name.equals("cobweb_threads") || name.equals("big_pumpkin") || name.contains("lumina") || name.contains("warty_goblin") || name.contains("jarrahdale") && !name.endsWith("_pie");
+        return name.equals("cobweb_threads") || name.equals("field_zombie_spawn_egg") || name.equals("big_pumpkin") || name.contains("lumina") || name.contains("warty_goblin") || name.contains("jarrahdale") && !name.endsWith("_pie");
     }
 
     private static boolean isSpring(String name) {

@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "dora:ant_nest",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 16,
+    "separation": 6,
+    "salt": 73120458
+  }
+}

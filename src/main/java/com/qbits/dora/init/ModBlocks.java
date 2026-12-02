@@ -1,9 +1,14 @@
 package com.qbits.dora.init;
 
 import com.qbits.dora.Dora;
+import com.qbits.dora.block.AloeVeraBlock;
 import com.qbits.dora.block.BigPumpkinBlock;
+import com.qbits.dora.block.OutbackPlantBlock;
+import com.qbits.dora.block.RoundCactusBlock;
+import com.qbits.dora.block.TallOutbackPlantBlock;
 import com.qbits.dora.block.CarvablePumpkinBlock;
 import com.qbits.dora.block.CobwebThreadsBlock;
+import com.qbits.dora.block.MapleSyrupBlock;
 import com.qbits.dora.block.FlammableLeavesBlock;
 import com.qbits.dora.block.FlammableLogBlock;
 import com.qbits.dora.block.LeafLitterBlock;
@@ -29,6 +34,8 @@ import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.FenceBlock;
 import net.minecraft.world.level.block.FenceGateBlock;
 import net.minecraft.world.level.block.FlowerPotBlock;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.block.PressurePlateBlock;
 import net.minecraft.world.level.block.SaplingBlock;
 import net.minecraft.world.level.block.SlabBlock;
@@ -93,6 +100,7 @@ public class ModBlocks {
     public static final RegistryObject<Block> MAPLE_WALL_SIGN = BLOCKS.register("maple_wall_sign", () -> new DoraWallSignBlock(BlockBehaviour.Properties.copy(Blocks.OAK_WALL_SIGN).dropsLike(MAPLE_SIGN.get()), ModWoodTypes.MAPLE));
     public static final RegistryObject<Block> MAPLE_HANGING_SIGN = BLOCKS.register("maple_hanging_sign", () -> new DoraCeilingHangingSignBlock(BlockBehaviour.Properties.copy(Blocks.OAK_HANGING_SIGN), ModWoodTypes.MAPLE));
     public static final RegistryObject<Block> MAPLE_WALL_HANGING_SIGN = BLOCKS.register("maple_wall_hanging_sign", () -> new DoraWallHangingSignBlock(BlockBehaviour.Properties.copy(Blocks.OAK_WALL_HANGING_SIGN).dropsLike(MAPLE_HANGING_SIGN.get()), ModWoodTypes.MAPLE));
+    public static final RegistryObject<MapleSyrupBlock> MAPLE_SYRUP_BLOCK = register("maple_syrup_block", () -> new MapleSyrupBlock(BlockBehaviour.Properties.copy(Blocks.HONEY_BLOCK)));
     public static final RegistryObject<CobwebThreadsBlock> COBWEB_THREADS = register("cobweb_threads", () -> new CobwebThreadsBlock(BlockBehaviour.Properties.copy(Blocks.COBWEB).noCollission().instabreak().noOcclusion().pushReaction(PushReaction.DESTROY)));
     public static final RegistryObject<Block> LEAF_LITTER = register("leaf_litter", () -> new LeafLitterBlock(BlockBehaviour.Properties.copy(Blocks.PINK_PETALS).replaceable()));
     public static final RegistryObject<Block> ENGLISH_OAK_SIGN = BLOCKS.register("english_oak_sign", () -> new DoraStandingSignBlock(BlockBehaviour.Properties.copy(Blocks.OAK_SIGN), ModWoodTypes.ENGLISH_OAK));
@@ -138,7 +146,7 @@ public class ModBlocks {
     public static final RegistryObject<Block> WISTERIA_LOG = register("wisteria_log", () -> new FlammableLogBlock(BlockBehaviour.Properties.copy(Blocks.OAK_LOG), ModBlocks.STRIPPED_WISTERIA_LOG));
     public static final RegistryObject<Block> STRIPPED_WISTERIA_WOOD = register("stripped_wisteria_wood", () -> new FlammableLogBlock(BlockBehaviour.Properties.copy(Blocks.STRIPPED_OAK_WOOD)));
     public static final RegistryObject<Block> WISTERIA_WOOD = register("wisteria_wood", () -> new FlammableLogBlock(BlockBehaviour.Properties.copy(Blocks.OAK_WOOD), ModBlocks.STRIPPED_WISTERIA_WOOD));
-    public static final RegistryObject<Block> WISTERIA_LEAVES = leaves("wisteria_leaves");
+    public static final RegistryObject<Block> WISTERIA_LEAVES = leaves("wisteria_leaves", ModParticles.WISTERIA_PETAL);
     public static final RegistryObject<Block> WISTERIA_VINES = register("wisteria_vines", () -> new WisteriaVinesBlock(BlockBehaviour.Properties.copy(Blocks.VINE).noOcclusion()));
     public static final RegistryObject<Block> WISTERIA_PLANKS = register("wisteria_planks", () -> new Block(BlockBehaviour.Properties.copy(Blocks.OAK_PLANKS)));
     public static final RegistryObject<Block> WISTERIA_STAIRS = register("wisteria_stairs", () -> new StairBlock(() -> ModBlocks.WISTERIA_PLANKS.get().defaultBlockState(), BlockBehaviour.Properties.copy(Blocks.OAK_STAIRS)));
@@ -158,6 +166,16 @@ public class ModBlocks {
     public static final RegistryObject<FlowerPotBlock> POTTED_MAPLE_SAPLING = BLOCKS.register("potted_maple_sapling", () -> new FlowerPotBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, MAPLE_SAPLING, BlockBehaviour.Properties.copy(Blocks.POTTED_OAK_SAPLING)));
     public static final RegistryObject<FlowerPotBlock> POTTED_WILLOW_SAPLING = BLOCKS.register("potted_willow_sapling", () -> new FlowerPotBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, WILLOW_SAPLING, BlockBehaviour.Properties.copy(Blocks.POTTED_OAK_SAPLING)));
     public static final RegistryObject<FlowerPotBlock> POTTED_ENGLISH_OAK_SAPLING = BLOCKS.register("potted_english_oak_sapling", () -> new FlowerPotBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, ENGLISH_OAK_SAPLING, BlockBehaviour.Properties.copy(Blocks.POTTED_OAK_SAPLING)));
+    public static final RegistryObject<Block> SUN_BAKED_DIRT = register("sun_baked_dirt", () -> new Block(BlockBehaviour.Properties.copy(Blocks.DIRT).mapColor(MapColor.TERRACOTTA_ORANGE)));
+    public static final RegistryObject<Block> SPINIFEX = register("spinifex", () -> new OutbackPlantBlock(BlockBehaviour.Properties.copy(Blocks.GRASS).mapColor(MapColor.SAND)));
+    public static final RegistryObject<Block> TALL_SPINIFEX = register("tall_spinifex", () -> new TallOutbackPlantBlock(BlockBehaviour.Properties.copy(Blocks.TALL_GRASS).mapColor(MapColor.SAND)),
+            block -> new DoubleHighBlockItem(block, new Item.Properties()));
+    public static final RegistryObject<Block> ROUND_CACTUS = register("round_cactus", () -> new RoundCactusBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT)
+            .strength(0.4F).sound(SoundType.WOOL).noOcclusion().pushReaction(PushReaction.DESTROY)));
+    public static final RegistryObject<Block> ALOE_VERA = BLOCKS.register("aloe_vera_plant", () -> new AloeVeraBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT)
+            .noCollission().randomTicks().instabreak().sound(SoundType.GRASS).pushReaction(PushReaction.DESTROY)));
+    public static final RegistryObject<FlowerPotBlock> POTTED_ROUND_CACTUS = BLOCKS.register("potted_round_cactus", () -> new FlowerPotBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, ROUND_CACTUS, BlockBehaviour.Properties.copy(Blocks.POTTED_CACTUS)));
+    public static final RegistryObject<FlowerPotBlock> POTTED_ALOE_VERA = BLOCKS.register("potted_aloe_vera", () -> new FlowerPotBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, ALOE_VERA, BlockBehaviour.Properties.copy(Blocks.POTTED_CACTUS)));
     public static final RegistryObject<FlowerPotBlock> POTTED_WISTERIA_SAPLING = BLOCKS.register("potted_wisteria_sapling", () -> new FlowerPotBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, WISTERIA_SAPLING, BlockBehaviour.Properties.copy(Blocks.POTTED_OAK_SAPLING)));
 
     private static RegistryObject<Block> leaves(String name, Supplier<? extends ParticleOptions> fallingLeaf) {

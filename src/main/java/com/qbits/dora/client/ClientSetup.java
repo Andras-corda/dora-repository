@@ -5,7 +5,14 @@ import com.qbits.dora.init.ModBlockEntities;
 import com.qbits.dora.init.ModEntities;
 import com.qbits.dora.init.ModParticles;
 import com.qbits.dora.init.ModWoodTypes;
+import com.qbits.dora.init.ModEffects;
 import net.minecraft.client.renderer.Sheets;
+import net.minecraft.client.renderer.item.ClampedItemPropertyFunction;
+import net.minecraft.client.renderer.item.ItemProperties;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.alchemy.Potion;
+import net.minecraft.world.item.alchemy.PotionUtils;
 import net.minecraft.client.renderer.blockentity.HangingSignRenderer;
 import net.minecraft.client.renderer.blockentity.SignRenderer;
 import net.minecraftforge.api.distmarker.Dist;
@@ -24,6 +31,13 @@ public class ClientSetup {
             Sheets.addWoodType(ModWoodTypes.ENGLISH_OAK);
             Sheets.addWoodType(ModWoodTypes.DRAINED_MAPLE);
             Sheets.addWoodType(ModWoodTypes.WISTERIA);
+            ResourceLocation scent = ResourceLocation.fromNamespaceAndPath(Dora.MODID, "wisteria_scent");
+            ClampedItemPropertyFunction scented = (stack, level, entity, seed) -> {
+                Potion potion = PotionUtils.getPotion(stack);
+                return potion == ModEffects.WISTERIA_SCENT_POTION.get() || potion == ModEffects.LONG_WISTERIA_SCENT_POTION.get() ? 1.0F : 0.0F;
+            };
+            ItemProperties.register(Items.POTION, scent, scented);
+            ItemProperties.register(Items.SPLASH_POTION, scent, scented);
         });
     }
 
@@ -41,6 +55,7 @@ public class ClientSetup {
         event.registerEntityRenderer(ModEntities.WISTERIA_BOAT.get(), context -> new DoraBoatRenderer(context, "wisteria", false));
         event.registerEntityRenderer(ModEntities.WISTERIA_CHEST_BOAT.get(), context -> new DoraBoatRenderer(context, "wisteria", true));
         event.registerEntityRenderer(ModEntities.MANUL.get(), ManulRenderer::new);
+        event.registerEntityRenderer(ModEntities.FIELD_ZOMBIE.get(), FieldZombieRenderer::new);
     }
 
     @SubscribeEvent

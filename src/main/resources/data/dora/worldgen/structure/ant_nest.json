@@ -1,0 +1,7 @@
+{
+  "type": "dora:ant_nest",
+  "biomes": "#dora:has_structure/ant_nest",
+  "spawn_overrides": {},
+  "step": "underground_structures",
+  "terrain_adaptation": "none"
+}

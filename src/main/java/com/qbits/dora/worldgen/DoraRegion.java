@@ -27,6 +27,7 @@ public class DoraRegion extends Region {
             builder.replaceBiome(Biomes.FOREST, ModBiomes.AUTUMNAL_FOREST);
             builder.replaceBiome(Biomes.FLOWER_FOREST, ModBiomes.MAPLE_FOREST);
             builder.replaceBiome(Biomes.OLD_GROWTH_BIRCH_FOREST, ModBiomes.BLOOMING_SANCTUARY);
+            builder.replaceBiome(Biomes.SAVANNA_PLATEAU, ModBiomes.SUNBURNT_OUTBACK);
         });
         this.addBiome(mapper, Climate.parameters(
                 FULL,

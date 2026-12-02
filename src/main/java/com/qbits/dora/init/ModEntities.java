@@ -3,6 +3,7 @@ package com.qbits.dora.init;
 import com.qbits.dora.Dora;
 import com.qbits.dora.entity.DoraBoat;
 import com.qbits.dora.entity.DoraChestBoat;
+import com.qbits.dora.entity.FieldZombie;
 import com.qbits.dora.entity.Manul;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
@@ -28,6 +29,9 @@ public class ModEntities {
 
     public static final RegistryObject<EntityType<Manul>> MANUL = ENTITY_TYPES.register("manul", () ->
             EntityType.Builder.of(Manul::new, MobCategory.CREATURE).sized(0.6F, 0.7F).clientTrackingRange(10).build("manul"));
+
+    public static final RegistryObject<EntityType<FieldZombie>> FIELD_ZOMBIE = ENTITY_TYPES.register("field_zombie", () ->
+            EntityType.Builder.<FieldZombie>of(FieldZombie::new, MobCategory.MONSTER).sized(0.6F, 1.95F).clientTrackingRange(8).build("field_zombie"));
 
     private static RegistryObject<EntityType<DoraBoat>> boat(String name, Supplier<Item> drop) {
         return ENTITY_TYPES.register(name, () -> EntityType.Builder.<DoraBoat>of((type, level) -> new DoraBoat(type, level, drop), MobCategory.MISC)

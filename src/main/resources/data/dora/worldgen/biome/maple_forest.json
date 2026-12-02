@@ -20,7 +20,7 @@
     "creature": [
       {
         "type": "minecraft:fox",
-        "weight": 8,
+        "weight": 14,
         "minCount": 2,
         "maxCount": 4
       },
@@ -55,6 +55,12 @@
         "weight": 5,
         "minCount": 1,
         "maxCount": 1
+      },
+      {
+        "type": "minecraft:wolf",
+        "weight": 8,
+        "minCount": 3,
+        "maxCount": 5
       }
     ],
     "ambient": [
@@ -139,11 +145,20 @@
     [
       "minecraft:glow_lichen",
       "minecraft:forest_flowers",
+      "dora:maple_forest_boulder",
+      "dora:maple_forest_fallen_log",
       "dora:maple_forest_trees",
+      "dora:maple_forest_stump",
       "minecraft:flower_default",
       "minecraft:patch_grass_forest",
+      "dora:maple_forest_ferns",
+      "dora:maple_forest_large_ferns",
+      "dora:maple_forest_berries",
       "minecraft:brown_mushroom_normal",
       "minecraft:red_mushroom_normal",
+      "dora:maple_forest_fairy_ring",
+      "dora:maple_forest_brown_mushroom",
+      "dora:maple_forest_red_mushroom",
       "minecraft:patch_sugar_cane"
     ],
     [

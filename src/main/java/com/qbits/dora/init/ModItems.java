@@ -1,6 +1,7 @@
 package com.qbits.dora.init;
 
 import com.qbits.dora.Dora;
+import com.qbits.dora.item.AloeVeraItem;
 import com.qbits.dora.item.CarvingChiselItem;
 import com.qbits.dora.item.DoraBoatItem;
 import com.qbits.dora.item.SeparatorItem;
@@ -13,6 +14,8 @@ import net.minecraft.world.item.HangingSignItem;
 import net.minecraft.world.item.HoneyBottleItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemNameBlockItem;
+import net.minecraft.world.item.Rarity;
+import net.minecraft.world.item.RecordItem;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.SignItem;
 import net.minecraft.world.item.Tiers;
@@ -51,6 +54,10 @@ public class ModItems {
             .effect(() -> new MobEffectInstance(MobEffects.POISON, 10 * 20), 1.0F)
             .effect(() -> new MobEffectInstance(MobEffects.CONFUSION, 8 * 20), 1.0F)
             .build())));
+
+    public static final RegistryObject<Item> HONEY_APPLE
+            = ITEMS.register("honey_apple", () -> new Item(new Item.Properties()
+            .food(new FoodProperties.Builder().nutrition(6).saturationMod(1.2F).build())));
 
     public static final RegistryObject<Item> MAPLE_SYRUP
             = ITEMS.register("maple_syrup", () -> new HoneyBottleItem(new Item.Properties()
@@ -167,6 +174,20 @@ public class ModItems {
             0x9C8F82,
             0x4E4239,
             new Item.Properties()));
+
+    public static final RegistryObject<Item> FIELD_ZOMBIE_SPAWN_EGG
+            = ITEMS.register("field_zombie_spawn_egg", () -> new ForgeSpawnEggItem(ModEntities.FIELD_ZOMBIE,
+            0x00AFAF,
+            0xE08A1E,
+            new Item.Properties()));
+
+    public static final RegistryObject<Item> ALOE_VERA
+            = ITEMS.register("aloe_vera", () -> new AloeVeraItem(ModBlocks.ALOE_VERA.get(), new Item.Properties()
+            .food(new FoodProperties.Builder().nutrition(1).saturationMod(0.3F).alwaysEat().build())));
+
+    public static final RegistryObject<Item> MUSIC_DISC_FRIENDLY_NEWCOMERS
+            = ITEMS.register("music_disc_friendly_newcomers", () -> new RecordItem(6, ModSounds.FRIENDLY_NEWCOMERS,
+            new Item.Properties().stacksTo(1).rarity(Rarity.RARE), 3025));
 
     // Separateur
     public static final RegistryObject<Item> SEPARATOR

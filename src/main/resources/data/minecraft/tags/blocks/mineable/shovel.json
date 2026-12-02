@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "dora:packed_dirt"
+    "dora:packed_dirt",
+    "dora:sun_baked_dirt"
   ]
 }
