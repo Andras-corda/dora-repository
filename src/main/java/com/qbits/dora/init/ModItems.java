@@ -3,6 +3,7 @@ package com.qbits.dora.init;
 import com.qbits.dora.Dora;
 import com.qbits.dora.item.CarvingChiselItem;
 import com.qbits.dora.item.DoraBoatItem;
+import com.qbits.dora.item.IceAxeItem;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.food.FoodProperties;
@@ -47,6 +48,8 @@ public class ModItems {
     public static final RegistryObject<Item> IRON_CARVING_CHISEL = ITEMS.register("iron_carving_chisel", () -> new CarvingChiselItem(Tiers.IRON, 3, new Item.Properties()));
     public static final RegistryObject<Item> GOLDEN_CARVING_CHISEL = ITEMS.register("golden_carving_chisel", () -> new CarvingChiselItem(Tiers.GOLD, 2, new Item.Properties()));
     public static final RegistryObject<Item> DIAMOND_CARVING_CHISEL = ITEMS.register("diamond_carving_chisel", () -> new CarvingChiselItem(Tiers.DIAMOND, 5, new Item.Properties()));
+
+    public static final RegistryObject<Item> ICE_AXE = ITEMS.register("ice_axe", () -> new IceAxeItem(60, new Item.Properties()));
 
     public static final RegistryObject<Item> MAPLE_SIGN = ITEMS.register("maple_sign", () -> new SignItem(new Item.Properties().stacksTo(16), ModBlocks.MAPLE_SIGN.get(), ModBlocks.MAPLE_WALL_SIGN.get()));
     public static final RegistryObject<Item> MAPLE_HANGING_SIGN = ITEMS.register("maple_hanging_sign", () -> new HangingSignItem(ModBlocks.MAPLE_HANGING_SIGN.get(), ModBlocks.MAPLE_WALL_HANGING_SIGN.get(), new Item.Properties().stacksTo(16)));
