@@ -70,6 +70,9 @@ public class Dora {
         event.enqueueWork(() -> {
             WoodFlammability.register();
             ComposterBlock.COMPOSTABLES.put(ModItems.LUMINA_SEEDS.get(), 0.3F);
+            ComposterBlock.COMPOSTABLES.put(ModBlocks.OYSTER_MUSHROOM.get(), 0.65F);
+            ComposterBlock.COMPOSTABLES.put(ModBlocks.WISTERIA_PETALS.get(), 0.3F);
+            ComposterBlock.COMPOSTABLES.put(ModBlocks.BOTTLE_BRUSH.get(), 0.65F);
             ComposterBlock.COMPOSTABLES.put(ModItems.JARRAHDALE_SEEDS.get(), 0.3F);
             ComposterBlock.COMPOSTABLES.put(ModItems.WARTY_GOBLIN_SEEDS.get(), 0.3F);
             ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(ModBlocks.MAPLE_SAPLING.getId(), ModBlocks.POTTED_MAPLE_SAPLING);

@@ -59,6 +59,13 @@ public class ModItems {
             = ITEMS.register("honey_apple", () -> new Item(new Item.Properties()
             .food(new FoodProperties.Builder().nutrition(6).saturationMod(1.2F).build())));
 
+    public static final RegistryObject<Item> CINNAMON_STICK
+            = ITEMS.register("cinnamon_stick", () -> new Item(new Item.Properties()));
+
+    public static final RegistryObject<Item> CINNAMON_ROLL
+            = ITEMS.register("cinnamon_roll", () -> new ItemNameBlockItem(ModBlocks.CINNAMON_ROLL.get(), new Item.Properties()
+            .food(new FoodProperties.Builder().nutrition(6).saturationMod(0.6F).build())));
+
     public static final RegistryObject<Item> MAPLE_SYRUP
             = ITEMS.register("maple_syrup", () -> new HoneyBottleItem(new Item.Properties()
             .craftRemainder(Items.GLASS_BOTTLE)
@@ -134,6 +141,26 @@ public class ModItems {
 
     public static final RegistryObject<Item> WISTERIA_CHEST_BOAT
             = ITEMS.register("wisteria_chest_boat", () -> new DoraBoatItem(ModEntities.WISTERIA_CHEST_BOAT, new Item.Properties()
+            .stacksTo(1)));
+
+    // Wisteria Sign/Boat
+    public static final RegistryObject<Item> WILLOW_SIGN
+            = ITEMS.register("willow_sign", () -> new SignItem(new Item.Properties()
+            .stacksTo(16),
+            ModBlocks.WILLOW_SIGN.get(),
+            ModBlocks.WILLOW_WALL_SIGN.get()));
+
+    public static final RegistryObject<Item> WILLOW_HANGING_SIGN
+            = ITEMS.register("willow_hanging_sign", () -> new HangingSignItem(ModBlocks.WILLOW_HANGING_SIGN.get(),
+            ModBlocks.WILLOW_WALL_HANGING_SIGN.get(),
+            new Item.Properties().stacksTo(16)));
+
+    public static final RegistryObject<Item> WILLOW_BOAT
+            = ITEMS.register("willow_boat", () -> new DoraBoatItem(ModEntities.WILLOW_BOAT, new Item.Properties()
+            .stacksTo(1)));
+
+    public static final RegistryObject<Item> WILLOW_CHEST_BOAT
+            = ITEMS.register("willow_chest_boat", () -> new DoraBoatItem(ModEntities.WILLOW_CHEST_BOAT, new Item.Properties()
             .stacksTo(1)));
 
     // Drained Maple Sign/Boat

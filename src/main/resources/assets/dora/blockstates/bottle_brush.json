@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=upper": {
+      "model": "dora:block/bottle_brush_top"
+    },
+    "half=lower": {
+      "model": "dora:block/bottle_brush_bottom"
+    }
+  }
+}

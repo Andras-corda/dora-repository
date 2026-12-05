@@ -15,6 +15,9 @@
     "dora:wisteria_log",
     "dora:stripped_wisteria_log",
     "dora:wisteria_wood",
-    "dora:stripped_wisteria_wood"
+    "dora:stripped_wisteria_wood",
+    "dora:stripped_willow_log",
+    "dora:willow_wood",
+    "dora:stripped_willow_wood"
   ]
 }

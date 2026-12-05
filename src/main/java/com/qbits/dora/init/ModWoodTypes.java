@@ -15,8 +15,8 @@ public class ModWoodTypes {
     public static final WoodType ENGLISH_OAK
             = WoodType.register(new WoodType(Dora.MODID + ":english_oak", BlockSetType.OAK));
 
-    //    public static final WoodType WEEPING_WILLOW
-    //            = WoodType.register(new WoodType(Dora.MODID + ":weeping_willow", BlockSetType.OAK));
+    public static final WoodType WILLOW
+            = WoodType.register(new WoodType(Dora.MODID + ":willow", BlockSetType.OAK));
 
     // String
     public static final WoodType WISTERIA

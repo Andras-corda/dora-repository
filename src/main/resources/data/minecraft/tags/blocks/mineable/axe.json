@@ -78,6 +78,22 @@
     "dora:big_jarrahdale",
     "dora:big_pumpkin",
     "dora:big_warty_goblin",
-    "dora:big_lumina"
+    "dora:big_lumina",
+    "dora:willow_planks",
+    "dora:willow_stairs",
+    "dora:willow_slab",
+    "dora:willow_fence",
+    "dora:willow_fence_gate",
+    "dora:willow_door",
+    "dora:willow_trapdoor",
+    "dora:willow_button",
+    "dora:willow_pressure_plate",
+    "dora:willow_sign",
+    "dora:willow_wall_sign",
+    "dora:willow_hanging_sign",
+    "dora:willow_wall_hanging_sign",
+    "dora:stripped_willow_log",
+    "dora:willow_wood",
+    "dora:stripped_willow_wood"
   ]
 }

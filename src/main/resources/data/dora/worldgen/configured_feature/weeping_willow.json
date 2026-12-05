@@ -47,8 +47,10 @@
     },
     "decorators": [
       {
-        "type": "minecraft:leave_vine",
-        "probability": 0.5
+        "type": "dora:hanging_wisteria",
+        "probability": 0.5,
+        "max_length": 4,
+        "block": "dora:willow_vines"
       },
       {
         "type": "minecraft:beehive",

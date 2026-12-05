@@ -31,6 +31,7 @@ public class ClientSetup {
             Sheets.addWoodType(ModWoodTypes.ENGLISH_OAK);
             Sheets.addWoodType(ModWoodTypes.DRAINED_MAPLE);
             Sheets.addWoodType(ModWoodTypes.WISTERIA);
+            Sheets.addWoodType(ModWoodTypes.WILLOW);
             ResourceLocation scent = ResourceLocation.fromNamespaceAndPath(Dora.MODID, "wisteria_scent");
             ClampedItemPropertyFunction scented = (stack, level, entity, seed) -> {
                 Potion potion = PotionUtils.getPotion(stack);
@@ -54,6 +55,8 @@ public class ClientSetup {
         event.registerEntityRenderer(ModEntities.DRAINED_MAPLE_CHEST_BOAT.get(), context -> new DoraBoatRenderer(context, "drained_maple", true));
         event.registerEntityRenderer(ModEntities.WISTERIA_BOAT.get(), context -> new DoraBoatRenderer(context, "wisteria", false));
         event.registerEntityRenderer(ModEntities.WISTERIA_CHEST_BOAT.get(), context -> new DoraBoatRenderer(context, "wisteria", true));
+        event.registerEntityRenderer(ModEntities.WILLOW_BOAT.get(), context -> new DoraBoatRenderer(context, "willow", false));
+        event.registerEntityRenderer(ModEntities.WILLOW_CHEST_BOAT.get(), context -> new DoraBoatRenderer(context, "willow", true));
         event.registerEntityRenderer(ModEntities.MANUL.get(), ManulRenderer::new);
         event.registerEntityRenderer(ModEntities.FIELD_ZOMBIE.get(), FieldZombieRenderer::new);
     }

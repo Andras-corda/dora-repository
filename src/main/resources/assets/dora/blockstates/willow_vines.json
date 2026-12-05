@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "tip=false": {
+      "model": "dora:block/willow_vines"
+    },
+    "tip=true": {
+      "model": "dora:block/willow_vines_tip"
+    }
+  }
+}

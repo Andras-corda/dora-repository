@@ -16,18 +16,11 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class CarvingChiselItem extends Item {
-    private static final int MAX_STACK_SIZE = 8;
-
     private final Tier tier;
 
     public CarvingChiselItem(Tier tier, int durability, Properties properties) {
         super(properties.durability(durability));
         this.tier = tier;
-    }
-
-    @Override
-    public int getMaxStackSize(ItemStack stack) {
-        return MAX_STACK_SIZE;
     }
 
     @Override

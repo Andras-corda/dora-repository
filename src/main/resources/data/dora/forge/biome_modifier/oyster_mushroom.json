@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#dora:has_oyster_mushroom",
+  "features": "dora:oyster_mushroom",
+  "step": "vegetal_decoration"
+}

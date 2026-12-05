@@ -1,5 +1,5 @@
 {
-  "feature": "minecraft:flower_cherry",
+  "feature": "dora:wisteria_petals",
   "placement": [
     {
       "type": "minecraft:noise_threshold_count",

@@ -45,7 +45,7 @@ public class ModCreativeTabs {
     }
 
     private static boolean isSummer(String name) {
-        return name.equals("sun_baked_dirt") || name.contains("spinifex") || name.equals("round_cactus") || name.equals("aloe_vera");
+        return name.equals("sun_baked_dirt") || name.contains("spinifex") || name.equals("round_cactus") || name.equals("bottle_brush") || name.equals("aloe_vera");
     }
 
     private static boolean isPumpkin(String name) {
