@@ -1,5 +1,7 @@
 package com.qbits.dora.item;
 
+import com.qbits.dora.Dora;
+import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
@@ -18,25 +20,34 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.living.LivingDamageEvent;
 import net.minecraftforge.event.entity.living.LivingEvent;
-import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-import org.jetbrains.annotations.NotNull;
+import net.minecraftforge.fml.common.Mod;
 
+@Mod.EventBusSubscriber(modid = Dora.MODID)
 public class IceAxeItem extends Item {
     private static final int MAX_DURATION_TICKS = 100; // 5s
-    private static final int MAX_DISTANCE = 3;
+    private static final int MAX_DISTANCE = 2;
+    private static final float JUMP_POWER = 0.42f;
+    private static final int COOLDOWN_DURATION = 5;
 
-    private boolean isClimbing;
     private boolean isNoGravity;
+    private boolean isClimbing;
+    private BlockPos plantedBlockPos;
     private Player holder;
+    private int durationTicks;
 
     public IceAxeItem(int durability, Properties properties) {
         super(properties.durability(durability));
         isClimbing = false;
     }
 
-    public @NotNull InteractionResultHolder<ItemStack> use(@NotNull Level level, Player player, @NotNull InteractionHand interactionHand) {
+    @Override
+    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand interactionHand) {
         ItemStack itemStack = player.getItemInHand(interactionHand);
+        if (isClimbing) {
+            return InteractionResultHolder.pass(itemStack);
+        }
+
         BlockHitResult povHitResult = getPlayerPOVHitResult(level, player, ClipContext.Fluid.ANY);
 
         if (povHitResult.getType() != HitResult.Type.BLOCK) {
@@ -46,14 +57,19 @@ public class IceAxeItem extends Item {
         BlockPos blockPos = povHitResult.getBlockPos();
         BlockState state = level.getBlockState(blockPos);
 
-        if (isClimbing || player.onGround() || !isPlantable(state) || !isReachable(player.position(), blockPos)) {
+        if (player.onGround() || !isPlantable(state) || !isReachable(player.position(), blockPos)) {
             return InteractionResultHolder.fail(itemStack);
         }
 
+        // setup player gravity and store parameter to restore on exit
+        if (!level.isClientSide()) {
+            player.setDeltaMovement(Vec3.ZERO);
+        }
         isClimbing = true;
-        isNoGravity = player.isNoGravity();
         holder = player;
-        player.sendSystemMessage(Component.literal("beep"));
+        plantedBlockPos = blockPos;
+        isNoGravity = player.isNoGravity();
+        durationTicks = 0;
         player.setNoGravity(true);
 
         player.startUsingItem(interactionHand);
@@ -62,52 +78,108 @@ public class IceAxeItem extends Item {
 
     @Override
     public int getUseDuration(ItemStack itemStack) {
+        // used to set the max duration of the item to be able to call releaseUsing
         return MAX_DURATION_TICKS;
     }
 
-    public ItemStack finishUsingItem(@NotNull ItemStack itemStack, @NotNull Level level, @NotNull LivingEntity entity) {
-        if (entity instanceof Player player) {
+    @Override
+    public ItemStack finishUsingItem(ItemStack itemStack, Level level, LivingEntity entity) {
+        // should be called after MAX_DURATION_TICKS time passed
+        if (entity instanceof Player player && player == holder) {
             endHang(player, itemStack);
         }
         return itemStack;
     }
 
-    public void releaseUsing(@NotNull ItemStack itemStack, @NotNull Level level, @NotNull LivingEntity entity, int n) {
-        if (entity instanceof Player player) {
+    @Override
+    public void releaseUsing(ItemStack itemStack, Level level, LivingEntity entity, int n) {
+        if (entity instanceof Player player && player == holder) {
             endHang(player, itemStack);
         }
     }
 
     @SubscribeEvent
-    public void onDamage(LivingDamageEvent event) {
-        if (event.getEntity() instanceof Player player) {
-            endHang(player,player.getItemInHand(player.getUsedItemHand()));
+    public static void onDamage(LivingDamageEvent event) {
+        if (
+            event.getEntity() instanceof Player player
+            && player.isUsingItem() // doesn't work, always false need debug
+            && player.getUseItem().getItem() instanceof IceAxeItem axe
+            && player == axe.holder
+        ) {
+            axe.endHang(player,player.getItemInHand(player.getUsedItemHand()));
         }
     }
 
     @SubscribeEvent
-    public void onPlayerTick(TickEvent.PlayerTickEvent event) {
-        if (event.phase != TickEvent.Phase.END || event.player != holder) {
+    public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
+        if (
+            !event.player.isUsingItem()
+            || !(event.player.getUseItem().getItem() instanceof IceAxeItem axe)
+            || event.player != axe.holder
+        ) {
             return;
         }
-        holder.setDeltaMovement(Vec3.ZERO);
+
+        // check for jump activation
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player != null && mc.level != null) {
+            if (mc.options.keyJump.isDown()) {
+                axe.endHang(event.player, event.player.getUseItem());
+
+                event.player.setDeltaMovement((new Vec3(0, JUMP_POWER * (1+event.player.getJumpBoostPower()) , 0)));
+
+                event.player.hasImpulse = true;
+                event.player.hurtMarked = true;
+                return;
+            }
+        }
+
+        // check that looked at block == base block
+        BlockHitResult povHitResult = getPlayerPOVHitResult(event.player.level(), event.player, ClipContext.Fluid.ANY);
+        if (
+                povHitResult.getType() != HitResult.Type.BLOCK
+                || !povHitResult.getBlockPos().equals(axe.plantedBlockPos)
+                || !axe.isPlantable(event.player.level().getBlockState(axe.plantedBlockPos))
+        ) {
+            event.player.sendSystemMessage(Component.literal("looked away"));
+            axe.endHang(event.player,event.player.getUseItem());
+            return;
+        }
+
+        // check time since activation
+        axe.durationTicks += 1;
+        if (axe.durationTicks >= MAX_DURATION_TICKS) {
+            axe.endHang(event.player,event.player.getUseItem());
+        }
+
+        event.player.setDeltaMovement(Vec3.ZERO);
+        // glisser vers la fin du timer
     }
 
     @SubscribeEvent
-    public void onJump(LivingEvent.LivingJumpEvent event) {
-        if (event.getEntity() instanceof Player player) {
-            endHang(player,player.getItemInHand(player.getUsedItemHand()));
+    public static void onJump(LivingEvent.LivingJumpEvent event) {
+        if (
+            (event.getEntity() instanceof Player player)
+            && player.isUsingItem()
+            && (player.getUseItem().getItem() instanceof IceAxeItem axe)
+            && player == axe.holder
+        )  {
+            axe.endHang(player,player.getItemInHand(player.getUsedItemHand()));
         }
     }
 
     private void endHang(Player player, ItemStack itemStack) {
+        // reset values
+        holder = null;
+        plantedBlockPos = null;
         isClimbing = false;
         player.setNoGravity(isNoGravity);
-        player.setDeltaMovement(Vec3.ZERO);
 
-        itemStack.hurtAndBreak(1, player, (holder) -> {
+        // item reaction
+        itemStack.hurtAndBreak(1, player, holder -> {
             holder.broadcastBreakEvent(player.getUsedItemHand());
         });
+        player.getCooldowns().addCooldown(this, COOLDOWN_DURATION);
     }
 
     private boolean isReachable(Vec3 playerPos, BlockPos blockPos) {
