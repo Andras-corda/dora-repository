@@ -24,6 +24,7 @@ public class DoraRegion extends Region {
             builder.replaceBiome(Biomes.SUNFLOWER_PLAINS, ModBiomes.PUMPKIN_FIELD);
             builder.replaceBiome(Biomes.FOREST, ModBiomes.AUTUMNAL_FOREST);
             builder.replaceBiome(Biomes.FLOWER_FOREST, ModBiomes.MAPLE_FOREST);
+            builder.replaceBiome(Biomes.SNOWY_TAIGA, ModBiomes.FROZEN_FOREST);
         });
     }
 }

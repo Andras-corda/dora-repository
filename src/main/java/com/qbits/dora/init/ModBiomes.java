@@ -10,6 +10,7 @@ public class ModBiomes {
     public static final ResourceKey<Biome> PUMPKIN_FIELD = key("pumpkin_field");
     public static final ResourceKey<Biome> AUTUMNAL_FOREST = key("autumnal_forest");
     public static final ResourceKey<Biome> MAPLE_FOREST = key("maple_forest");
+    public static final ResourceKey<Biome> FROZEN_FOREST = key("frozen_forest");
 
     private static ResourceKey<Biome> key(String name) {
         return ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(Dora.MODID, name));
