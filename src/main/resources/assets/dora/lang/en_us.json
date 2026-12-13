@@ -68,5 +68,10 @@
   "block.dora.english_oak_trapdoor": "English Oak Trapdoor",
   "block.dora.english_oak_button": "English Oak Button",
   "block.dora.english_oak_pressure_plate": "English Oak Pressure Plate",
+  "block.dora.frozen_log": "Frozen Log",
+  "block.dora.frozen_sapling": "Frozen Sapling",
+  "block.dora.frozen_leaves": "Frozen Leaves",
+  "block.dora.frozen_planks": "Frozen Planks",
+  "block.dora.frozen_wood": "Frozen Wood",
   "item.dora.ice_axe": "Ice Axe"
 }

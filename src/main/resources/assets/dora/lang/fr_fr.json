@@ -68,5 +68,10 @@
   "block.dora.english_oak_trapdoor": "Trappe en chêne anglais",
   "block.dora.english_oak_button": "Bouton en chêne anglais",
   "block.dora.english_oak_pressure_plate": "Plaque de pression en chêne anglais",
+  "block.dora.frozen_log": "Bûche Gelée",
+  "block.dora.frozen_planks": "Planches Gelées",
+  "block.dora.frozen_wood": "Bois Gelé",
+  "block.dora.frozen_sapling": "Pousse d'arbre gelée",
+  "block.dora.frozen_leaves": "Feuilles Gelées",
   "item.dora.ice_axe": "Piolet"
 }
