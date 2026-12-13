@@ -8,4 +8,5 @@ import net.minecraft.world.level.block.Block;
 
 public class ModTags {
     public static final TagKey<Block> CARVABLE = BlockTags.create(ResourceLocation.fromNamespaceAndPath(Dora.MODID, "carvable"));
+    public static final TagKey<Block> ICE_AXE_CLIMBABLE = BlockTags.create(ResourceLocation.fromNamespaceAndPath(Dora.MODID, "ice_axe_climbable"));
 }

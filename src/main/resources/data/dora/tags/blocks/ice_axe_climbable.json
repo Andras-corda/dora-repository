@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:ice",
+    "minecraft:blue_ice",
+    "minecraft:packed_ice",
+    "minecraft:frosted_ice",
+    "dora:frozen_log",
+    "dora:frozen_wood",
+    "dora:frozen_planks",
+    "dora:frozen_leaves"
+  ]
+}

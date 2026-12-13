@@ -1,6 +1,7 @@
 package com.qbits.dora.item;
 
 import com.qbits.dora.Dora;
+import com.qbits.dora.init.ModTags;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -187,9 +188,6 @@ public class IceAxeItem extends Item {
     }
 
     private boolean isPlantable(BlockState state) {
-        return state.is(Blocks.ICE)
-                ||  state.is(Blocks.BLUE_ICE)
-                ||  state.is(Blocks.PACKED_ICE)
-                ||  state.is(Blocks.FROSTED_ICE);
+        return state.is(ModTags.ICE_AXE_CLIMBABLE);
     }
 }
