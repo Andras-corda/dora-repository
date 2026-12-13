@@ -85,25 +85,25 @@ public class ModBlocks {
     public static final RegistryObject<Block> ENGLISH_OAK_BUTTON = register("english_oak_button", () -> new ButtonBlock(BlockBehaviour.Properties.copy(Blocks.OAK_BUTTON), BlockSetType.OAK, 30, true));
     public static final RegistryObject<Block> ENGLISH_OAK_PRESSURE_PLATE = register("english_oak_pressure_plate", () -> new PressurePlateBlock(PressurePlateBlock.Sensitivity.EVERYTHING, BlockBehaviour.Properties.copy(Blocks.OAK_PRESSURE_PLATE), BlockSetType.OAK));
 
-    public static final RegistryObject<Block> FROZEN_LOG = register("frozen_log", () -> new FlammableLogBlock(BlockBehaviour.Properties.copy(Blocks.OAK_LOG).sound(SoundType.GLASS)){
+    public static final RegistryObject<Block> FROZEN_LOG = register("frozen_log", () -> new FlammableLogBlock(BlockBehaviour.Properties.copy(Blocks.OAK_LOG).sound(SoundType.GLASS).strength(2f)){
         @Override
         public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
             return false;
         }
     });
-    public static final RegistryObject<Block> FROZEN_WOOD = register("frozen_wood", () -> new FlammableLogBlock(BlockBehaviour.Properties.copy(Blocks.OAK_WOOD).sound(SoundType.GLASS)){
+    public static final RegistryObject<Block> FROZEN_WOOD = register("frozen_wood", () -> new FlammableLogBlock(BlockBehaviour.Properties.copy(Blocks.OAK_WOOD).sound(SoundType.GLASS).strength(2f)){
         @Override
         public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
             return false;
         }
     });
-    public static final RegistryObject<Block> FROZEN_PLANKS = register("frozen_planks", () -> new Block(BlockBehaviour.Properties.copy(Blocks.OAK_PLANKS).sound(SoundType.GLASS)){
+    public static final RegistryObject<Block> FROZEN_PLANKS = register("frozen_planks", () -> new Block(BlockBehaviour.Properties.copy(Blocks.OAK_PLANKS).sound(SoundType.GLASS).strength(2f)){
         @Override
         public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
             return false;
         }
     });
-    public static final RegistryObject<Block> FROZEN_LEAVES = register("frozen_leaves", () -> new FlammableLeavesBlock(BlockBehaviour.Properties.copy(Blocks.OAK_LEAVES)){
+    public static final RegistryObject<Block> FROZEN_LEAVES = register("frozen_leaves", () -> new FlammableLeavesBlock(BlockBehaviour.Properties.copy(Blocks.OAK_LEAVES).strength(3f)){
         @Override
         public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
             return false;
