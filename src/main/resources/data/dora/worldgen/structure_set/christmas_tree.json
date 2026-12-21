@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "dora:christmas_tree",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "salt": 173546720,
+    "spacing": 30,
+    "separation": 8,
+
+    "type": "minecraft:random_spread"
+  }
+}

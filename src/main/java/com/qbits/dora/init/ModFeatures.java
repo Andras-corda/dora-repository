@@ -28,6 +28,7 @@ public class ModFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> WEEPING_WILLOW = key("weeping_willow");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ENGLISH_OAK = key("english_oak");
     public static final ResourceKey<ConfiguredFeature<?, ?>> WISTERIA = key("wisteria");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> FROZEN = key("frozen");
 
     private static ResourceKey<ConfiguredFeature<?, ?>> key(String name) {
         return ResourceKey.create(Registries.CONFIGURED_FEATURE, ResourceLocation.fromNamespaceAndPath(Dora.MODID, name));

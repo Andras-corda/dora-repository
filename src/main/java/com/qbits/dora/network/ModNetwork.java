@@ -23,5 +23,10 @@ public class ModNetwork {
                 .decoder(SapRevealPacket::new)
                 .consumerMainThread(SapRevealPacket::handle)
                 .add();
+        CHANNEL.messageBuilder(IceAxeJumpPacket.class, 2, NetworkDirection.PLAY_TO_SERVER)
+                .encoder(IceAxeJumpPacket::new)
+                .decoder(IceAxeJumpPacket::new)
+                .consumerMainThread(IceAxeJumpPacket::handle)
+                .add();
     }
 }

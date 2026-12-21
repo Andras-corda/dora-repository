@@ -118,5 +118,17 @@
   "separator.dora.autumnal": "Autumnal",
   "separator.dora.pumpkin_field": "Pumpkin Field",
   "separator.dora.spring": "Spring",
-  "item.dora.separator": "Separator"
+  "item.dora.separator": "Separator",
+  "block.dora.frozen_log": "Frozen Log",
+  "block.dora.frozen_sapling": "Frozen Sapling",
+  "block.dora.frozen_leaves": "Frozen Leaves",
+  "block.dora.frozen_planks": "Frozen Planks",
+  "block.dora.frozen_wood": "Frozen Wood",
+  "block.dora.frozen_slab": "Frozen Slab",
+  "block.dora.frozen_stairs": "Frozen Stairs",
+  "block.dora.frozen_fence": "Frozen Fence",
+  "block.dora.frozen_fence_gate": "Frozen Fence Gate",
+  "block.dora.frozen_button": "Frozen Button",
+  "block.dora.frozen_pressure_plate": "Frozen Pressure Plate",
+  "item.dora.ice_axe": "Ice Axe"
 }

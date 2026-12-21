@@ -12,10 +12,14 @@ import com.qbits.dora.block.sign.DoraStandingSignBlock;
 import com.qbits.dora.block.sign.DoraWallHangingSignBlock;
 import com.qbits.dora.block.sign.DoraWallSignBlock;
 import com.qbits.dora.worldgen.DoraTreeGrower;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.block.*;
 import net.minecraft.world.item.DoubleHighBlockItem;
 import net.minecraft.world.level.block.AttachedStemBlock;
 import net.minecraft.world.level.block.ButtonBlock;
@@ -31,6 +35,7 @@ import net.minecraft.world.level.block.SaplingBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.TrapDoorBlock;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraftforge.registries.DeferredRegister;
@@ -133,6 +138,73 @@ public class ModBlocks {
     public static final RegistryObject<FlowerPotBlock> POTTED_WILLOW_SAPLING = BLOCKS.register("potted_willow_sapling", () -> new FlowerPotBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, WILLOW_SAPLING, BlockBehaviour.Properties.copy(Blocks.POTTED_OAK_SAPLING)));
     public static final RegistryObject<FlowerPotBlock> POTTED_ENGLISH_OAK_SAPLING = BLOCKS.register("potted_english_oak_sapling", () -> new FlowerPotBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, ENGLISH_OAK_SAPLING, BlockBehaviour.Properties.copy(Blocks.POTTED_OAK_SAPLING)));
     public static final RegistryObject<FlowerPotBlock> POTTED_WISTERIA_SAPLING = BLOCKS.register("potted_wisteria_sapling", () -> new FlowerPotBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, WISTERIA_SAPLING, BlockBehaviour.Properties.copy(Blocks.POTTED_OAK_SAPLING)));
+
+    public static final RegistryObject<Block> FROZEN_LOG = register("frozen_log", () -> new FlammableLogBlock(BlockBehaviour.Properties.copy(Blocks.OAK_LOG).sound(SoundType.GLASS).strength(2f).friction(0.98F)){
+        @Override
+        public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+            return false;
+        }
+    });
+    public static final RegistryObject<Block> FROZEN_WOOD = register("frozen_wood", () -> new FlammableLogBlock(BlockBehaviour.Properties.copy(Blocks.OAK_WOOD).sound(SoundType.GLASS).strength(2f).friction(0.98F)){
+        @Override
+        public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+            return false;
+        }
+    });
+    public static final RegistryObject<Block> FROZEN_PLANKS = register("frozen_planks", () -> new Block(BlockBehaviour.Properties.copy(Blocks.OAK_PLANKS).sound(SoundType.GLASS).strength(2f).friction(0.98F)){
+        @Override
+        public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+            return false;
+        }
+    });
+    public static final RegistryObject<Block> FROZEN_LEAVES = register("frozen_leaves", () -> new FlammableLeavesBlock(BlockBehaviour.Properties.copy(Blocks.OAK_LEAVES).strength(1.5f).friction(0.98F)){
+        @Override
+        public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+            return false;
+        }
+    });
+    public static final RegistryObject<Block> FROZEN_SAPLING = register("frozen_sapling", () -> new SaplingBlock(new DoraTreeGrower(ModFeatures.FROZEN), BlockBehaviour.Properties.copy(Blocks.OAK_SAPLING).friction(0.98F).sound(SoundType.GLASS)){
+        @Override
+        public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+            return false;
+        }
+    });
+    public static final RegistryObject<Block> FROZEN_STAIRS = register("frozen_stairs", () -> new StairBlock(() -> FROZEN_PLANKS.get().defaultBlockState(), BlockBehaviour.Properties.copy(Blocks.OAK_STAIRS).friction(0.98F).sound(SoundType.GLASS)){
+        @Override
+        public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+            return false;
+        }
+    });
+    public static final RegistryObject<Block> FROZEN_SLAB = register("frozen_slab", () -> new SlabBlock(BlockBehaviour.Properties.copy(Blocks.OAK_SLAB).friction(0.98F).sound(SoundType.GLASS)){
+        @Override
+        public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+            return false;
+        }
+    });
+    public static final RegistryObject<Block> FROZEN_FENCE = register("frozen_fence", () -> new FenceBlock(BlockBehaviour.Properties.copy(Blocks.OAK_FENCE).friction(0.98F).sound(SoundType.GLASS)){
+        @Override
+        public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+            return false;
+        }
+    });
+    public static final RegistryObject<Block> FROZEN_FENCE_GATE = register("frozen_fence_gate", () -> new FenceGateBlock(BlockBehaviour.Properties.copy(Blocks.OAK_FENCE_GATE).friction(0.98F).sound(SoundType.GLASS), ModWoodTypes.FROZEN){
+        @Override
+        public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+            return false;
+        }
+    });
+    public static final RegistryObject<Block> FROZEN_BUTTON = register("frozen_button", () -> new ButtonBlock(BlockBehaviour.Properties.copy(Blocks.OAK_BUTTON).friction(0.98F), ModBlockSetTypes.FROZEN, 30, true){
+        @Override
+        public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+            return false;
+        }
+    });
+    public static final RegistryObject<Block> FROZEN_PRESSURE_PLATE = register("frozen_pressure_plate", () -> new PressurePlateBlock(PressurePlateBlock.Sensitivity.EVERYTHING, BlockBehaviour.Properties.copy(Blocks.OAK_PRESSURE_PLATE).friction(0.98F), ModBlockSetTypes.FROZEN){
+        @Override
+        public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+            return false;
+        }
+    });
 
     private static RegistryObject<Block> leaves(String name) {
         return register(name, () -> new FlammableLeavesBlock(BlockBehaviour.Properties.copy(Blocks.OAK_LEAVES)));

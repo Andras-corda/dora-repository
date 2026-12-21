@@ -118,5 +118,17 @@
   "separator.dora.autumnal": "Automnal",
   "separator.dora.pumpkin_field": "Champ de citrouilles",
   "separator.dora.spring": "Printemps",
-  "item.dora.separator": "Séparateur"
+  "item.dora.separator": "Séparateur",
+  "block.dora.frozen_log": "Bûche gelée",
+  "block.dora.frozen_planks": "Planches gelées",
+  "block.dora.frozen_slab": "Dalle gelée",
+  "block.dora.frozen_stairs": "Escaliers gelés",
+  "block.dora.frozen_fence": "Barrière gelée",
+  "block.dora.frozen_fence_gate": "Portillon gelé",
+  "block.dora.frozen_wood": "Bois Gelé",
+  "block.dora.frozen_sapling": "Pousse d'arbre gelée",
+  "block.dora.frozen_leaves": "Feuilles Gelées",
+  "block.dora.frozen_button": "Bouton gelé",
+  "block.dora.frozen_pressure_plate": "Plaque de pression gelée",
+  "item.dora.ice_axe": "Piolet"
 }

@@ -1,0 +1,19 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:ice",
+    "minecraft:blue_ice",
+    "minecraft:packed_ice",
+    "minecraft:frosted_ice",
+    "dora:frozen_log",
+    "dora:frozen_wood",
+    "dora:frozen_planks",
+    "dora:frozen_leaves",
+    "dora:frozen_fence",
+    "dora:frozen_fence_gate",
+    "dora:frozen_slab",
+    "dora:frozen_stairs",
+    "dora:frozen_button",
+    "dora:frozen_pressure_plate"
+  ]
+}
