@@ -33,9 +33,6 @@
     "dora:english_oak_pressure_plate",
     "dora:stripped_english_oak_log",
     "dora:english_oak_wood",
-    "dora:stripped_english_oak_wood",
-    "dora:frozen_wood",
-    "dora:frozen_log",
-    "dora:frozen_planks"
+    "dora:stripped_english_oak_wood"
   ]
 }
