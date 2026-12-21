@@ -3,7 +3,6 @@ package com.qbits.dora.init;
 import com.qbits.dora.Dora;
 import com.qbits.dora.block.AloeVeraBlock;
 import com.qbits.dora.block.BottleBrushBlock;
-import com.qbits.dora.block.CinnamonRollBlock;
 import com.qbits.dora.block.OysterMushroomBlock;
 import com.qbits.dora.block.BigPumpkinBlock;
 import com.qbits.dora.block.OutbackPlantBlock;
@@ -11,7 +10,6 @@ import com.qbits.dora.block.RoundCactusBlock;
 import com.qbits.dora.block.TallOutbackPlantBlock;
 import com.qbits.dora.block.CarvablePumpkinBlock;
 import com.qbits.dora.block.CobwebThreadsBlock;
-import com.qbits.dora.block.MapleSyrupBlock;
 import com.qbits.dora.block.FlammableLeavesBlock;
 import com.qbits.dora.block.FlammableLogBlock;
 import com.qbits.dora.block.LeafLitterBlock;
@@ -61,7 +59,6 @@ public class ModBlocks {
     public static final RegistryObject<Block> LUMINA = register("lumina", () -> new CarvablePumpkinBlock(BlockBehaviour.Properties.copy(Blocks.PUMPKIN), () -> ModBlocks.LUMINA_STEM.get(), () -> ModBlocks.ATTACHED_LUMINA_STEM.get(), () -> ModBlocks.CARVED_LUMINA.get()));
     public static final RegistryObject<Block> JARRAHDALE = register("jarrahdale", () -> new CarvablePumpkinBlock(BlockBehaviour.Properties.copy(Blocks.PUMPKIN), () -> ModBlocks.JARRAHDALE_STEM.get(), () -> ModBlocks.ATTACHED_JARRAHDALE_STEM.get()));
     public static final RegistryObject<Block> WARTY_GOBLIN = register("warty_goblin", () -> new CarvablePumpkinBlock(BlockBehaviour.Properties.copy(Blocks.PUMPKIN), () -> ModBlocks.WARTY_GOBLIN_STEM.get(), () -> ModBlocks.ATTACHED_WARTY_GOBLIN_STEM.get()));
-    public static final RegistryObject<Block> BIG_PUMPKIN = register("big_pumpkin", () -> new BigPumpkinBlock(BlockBehaviour.Properties.copy(Blocks.PUMPKIN).pushReaction(PushReaction.BLOCK)));
     public static final RegistryObject<Block> BIG_LUMINA = register("big_lumina", () -> new BigPumpkinBlock(BlockBehaviour.Properties.copy(Blocks.PUMPKIN).pushReaction(PushReaction.BLOCK)));
     public static final RegistryObject<Block> BIG_WARTY_GOBLIN = register("big_warty_goblin", () -> new BigPumpkinBlock(BlockBehaviour.Properties.copy(Blocks.PUMPKIN).pushReaction(PushReaction.BLOCK)));
     public static final RegistryObject<Block> BIG_JARRAHDALE = register("big_jarrahdale", () -> new BigPumpkinBlock(BlockBehaviour.Properties.copy(Blocks.PUMPKIN).pushReaction(PushReaction.BLOCK)));
@@ -104,7 +101,6 @@ public class ModBlocks {
     public static final RegistryObject<Block> MAPLE_WALL_SIGN = BLOCKS.register("maple_wall_sign", () -> new DoraWallSignBlock(BlockBehaviour.Properties.copy(Blocks.OAK_WALL_SIGN).dropsLike(MAPLE_SIGN.get()), ModWoodTypes.MAPLE));
     public static final RegistryObject<Block> MAPLE_HANGING_SIGN = BLOCKS.register("maple_hanging_sign", () -> new DoraCeilingHangingSignBlock(BlockBehaviour.Properties.copy(Blocks.OAK_HANGING_SIGN), ModWoodTypes.MAPLE));
     public static final RegistryObject<Block> MAPLE_WALL_HANGING_SIGN = BLOCKS.register("maple_wall_hanging_sign", () -> new DoraWallHangingSignBlock(BlockBehaviour.Properties.copy(Blocks.OAK_WALL_HANGING_SIGN).dropsLike(MAPLE_HANGING_SIGN.get()), ModWoodTypes.MAPLE));
-    public static final RegistryObject<MapleSyrupBlock> MAPLE_SYRUP_BLOCK = register("maple_syrup_block", () -> new MapleSyrupBlock(BlockBehaviour.Properties.copy(Blocks.HONEY_BLOCK)));
     public static final RegistryObject<CobwebThreadsBlock> COBWEB_THREADS = register("cobweb_threads", () -> new CobwebThreadsBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOL).forceSolidOn().noCollission().instabreak().noOcclusion().pushReaction(PushReaction.DESTROY)));
     public static final RegistryObject<Block> LEAF_LITTER = register("leaf_litter", () -> new LeafLitterBlock(BlockBehaviour.Properties.copy(Blocks.PINK_PETALS).replaceable()));
     public static final RegistryObject<Block> ENGLISH_OAK_SIGN = BLOCKS.register("english_oak_sign", () -> new DoraStandingSignBlock(BlockBehaviour.Properties.copy(Blocks.OAK_SIGN), ModWoodTypes.ENGLISH_OAK));
@@ -198,8 +194,6 @@ public class ModBlocks {
             .strength(0.4F).sound(SoundType.WOOL).noOcclusion().pushReaction(PushReaction.DESTROY)));
     public static final RegistryObject<Block> ALOE_VERA = BLOCKS.register("aloe_vera_plant", () -> new AloeVeraBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT)
             .noCollission().randomTicks().instabreak().sound(SoundType.GRASS).pushReaction(PushReaction.DESTROY)));
-    public static final RegistryObject<Block> CINNAMON_ROLL = BLOCKS.register("cinnamon_roll_block", () -> new CinnamonRollBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN)
-            .strength(0.5F).sound(SoundType.WOOL).noOcclusion().pushReaction(PushReaction.DESTROY)));
     public static final RegistryObject<Block> OYSTER_MUSHROOM = register("oyster_mushroom", () -> new OysterMushroomBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_WHITE)
             .noCollission().instabreak().sound(SoundType.FUNGUS).pushReaction(PushReaction.DESTROY)));
     public static final RegistryObject<FlowerPotBlock> POTTED_ROUND_CACTUS = BLOCKS.register("potted_round_cactus", () -> new FlowerPotBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, ROUND_CACTUS, BlockBehaviour.Properties.copy(Blocks.POTTED_CACTUS)));

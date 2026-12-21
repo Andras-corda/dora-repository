@@ -31,7 +31,8 @@ public class ModCreativeTabs {
         builder.separator("autumnal");
         take(builder, remaining, name -> name.contains("maple") && !name.equals("maple_syrup"));
         take(builder, remaining, name -> name.contains("english_oak"));
-        take(builder, remaining, name -> name.contains("willow"));
+//        take(builder, remaining, name -> name.contains("willow"));
+        remaining.removeIf(entry -> entry.getId().getPath().contains("willow"));
         take(builder, remaining, name -> !isPumpkin(name) && !isSpring(name) && !isSummer(name));
 
         builder.separator("pumpkin_field");
@@ -49,7 +50,7 @@ public class ModCreativeTabs {
     }
 
     private static boolean isPumpkin(String name) {
-        return name.equals("cobweb_threads") || name.equals("field_zombie_spawn_egg") || name.equals("big_pumpkin") || name.contains("lumina") || name.contains("warty_goblin") || name.contains("jarrahdale") && !name.endsWith("_pie");
+        return name.equals("cobweb_threads") || name.equals("field_zombie_spawn_egg") || name.contains("lumina") || name.contains("warty_goblin") || name.contains("jarrahdale") && !name.endsWith("_pie");
     }
 
     private static boolean isSpring(String name) {

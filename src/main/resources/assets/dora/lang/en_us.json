@@ -142,10 +142,8 @@
   "entity.dora.wisteria_chest_boat": "Wisteria Boat with Chest",
   "block.dora.big_jarrahdale": "Big Jarrahdale",
   "block.dora.cobweb_threads": "Cobweb Threads",
-  "block.dora.big_pumpkin": "Big Pumpkin",
   "block.dora.big_warty_goblin": "Big Warty Goblin",
   "block.dora.big_lumina": "Big Lumina",
-  "block.dora.maple_syrup_block": "Maple Syrup Block",
   "entity.dora.field_zombie": "Field Zombie",
   "item.dora.field_zombie_spawn_egg": "Field Zombie Spawn Egg",
   "effect.dora.wisteria_scent": "Wisteria Scent",
@@ -190,9 +188,9 @@
   "item.dora.willow_chest_boat": "Willow Boat with Chest",
   "entity.dora.willow_chest_boat": "Willow Boat with Chest",
   "item.dora.cinnamon_roll": "Cinnamon Roll",
-  "block.dora.cinnamon_roll_block": "Cinnamon Roll",
   "item.dora.cinnamon_stick": "Cinnamon Stick",
   "block.dora.oyster_mushroom": "Oyster Mushroom",
   "block.dora.wisteria_petals": "Wisteria Petals",
-  "block.dora.bottle_brush": "Bottlebrush"
+  "block.dora.bottle_brush": "Bottlebrush",
+  "item.dora.pancake": "Pancake"
 }

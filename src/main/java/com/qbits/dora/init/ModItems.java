@@ -63,8 +63,12 @@ public class ModItems {
             = ITEMS.register("cinnamon_stick", () -> new Item(new Item.Properties()));
 
     public static final RegistryObject<Item> CINNAMON_ROLL
-            = ITEMS.register("cinnamon_roll", () -> new ItemNameBlockItem(ModBlocks.CINNAMON_ROLL.get(), new Item.Properties()
+            = ITEMS.register("cinnamon_roll", () -> new Item(new Item.Properties().stacksTo(16)
             .food(new FoodProperties.Builder().nutrition(6).saturationMod(0.6F).build())));
+
+    public static final RegistryObject<Item> PANCAKE
+            = ITEMS.register("pancake", () -> new Item(new Item.Properties().stacksTo(16)
+            .food(new FoodProperties.Builder().nutrition(7).saturationMod(0.8F).build())));
 
     public static final RegistryObject<Item> MAPLE_SYRUP
             = ITEMS.register("maple_syrup", () -> new HoneyBottleItem(new Item.Properties()

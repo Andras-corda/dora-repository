@@ -20,7 +20,6 @@ import java.util.function.Supplier;
 public class BigPumpkinGrowth {
     private static final float CHANCE = 0.05F;
     private static final Map<Supplier<? extends Block>, Supplier<? extends Block>> BIG_VARIANTS = Map.of(
-            () -> Blocks.PUMPKIN, ModBlocks.BIG_PUMPKIN,
             ModBlocks.LUMINA, ModBlocks.BIG_LUMINA,
             ModBlocks.WARTY_GOBLIN, ModBlocks.BIG_WARTY_GOBLIN,
             ModBlocks.JARRAHDALE, ModBlocks.BIG_JARRAHDALE

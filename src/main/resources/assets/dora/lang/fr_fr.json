@@ -142,10 +142,8 @@
   "entity.dora.wisteria_chest_boat": "Bateau en glycine avec coffre",
   "block.dora.big_jarrahdale": "Grosse Jarrahdale",
   "block.dora.cobweb_threads": "Fils d'araignée",
-  "block.dora.big_pumpkin": "Grosse citrouille",
   "block.dora.big_warty_goblin": "Grosse Warty Goblin",
   "block.dora.big_lumina": "Grosse Lumina",
-  "block.dora.maple_syrup_block": "Bloc de sirop d'érable",
   "entity.dora.field_zombie": "Zombie des champs",
   "item.dora.field_zombie_spawn_egg": "Œuf d'apparition de zombie des champs",
   "effect.dora.wisteria_scent": "Parfum de glycine",
@@ -190,9 +188,9 @@
   "item.dora.willow_chest_boat": "Bateau en saule avec coffre",
   "entity.dora.willow_chest_boat": "Bateau en saule avec coffre",
   "item.dora.cinnamon_roll": "Roulé à la cannelle",
-  "block.dora.cinnamon_roll_block": "Roulé à la cannelle",
   "item.dora.cinnamon_stick": "Bâton de cannelle",
   "block.dora.oyster_mushroom": "Pleurote",
   "block.dora.wisteria_petals": "Pétales de glycine",
-  "block.dora.bottle_brush": "Rince-bouteille"
+  "block.dora.bottle_brush": "Rince-bouteille",
+  "item.dora.pancake": "Pancake"
 }
