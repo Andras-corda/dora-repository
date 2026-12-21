@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "dora:block/willow_planks",
+    "side": "dora:block/willow_planks",
+    "top": "dora:block/willow_planks"
+  }
+}

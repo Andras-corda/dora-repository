@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "dora:willow_log",
+    "dora:stripped_willow_log",
+    "dora:willow_wood",
+    "dora:stripped_willow_wood"
+  ]
+}

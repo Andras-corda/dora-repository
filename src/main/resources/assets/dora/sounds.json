@@ -1,0 +1,10 @@
+{
+  "music_disc.friendly_newcomers": {
+    "sounds": [
+      {
+        "name": "dora:records/friendly_newcomers",
+        "stream": true
+      }
+    ]
+  }
+}

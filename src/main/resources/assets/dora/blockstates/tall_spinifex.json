@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=upper": {
+      "model": "dora:block/tall_spinifex_top"
+    },
+    "half=lower": {
+      "model": "dora:block/tall_spinifex_bottom"
+    }
+  }
+}

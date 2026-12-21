@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:birch_log",
+    "minecraft:spruce_log",
+    "minecraft:dark_oak_log",
+    "dora:maple_log",
+    "dora:willow_log"
+  ]
+}

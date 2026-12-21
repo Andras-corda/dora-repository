@@ -38,6 +38,7 @@ public class CarvingScreen extends Screen {
     private final Direction face;
     private final InteractionHand hand;
     private final boolean tapping;
+    private int lastHurtTime = -1;
     private boolean revealed;
 
     private int pressedButton = -1;
@@ -88,7 +89,12 @@ public class CarvingScreen extends Screen {
     @Override
     public void tick() {
         Player player = minecraft.player;
+        boolean hurt = player != null && lastHurtTime >= 0 && player.hurtTime > lastHurtTime;
+        if (player != null) {
+            lastHurtTime = player.hurtTime;
+        }
         if (player == null
+                || hurt
                 || !(player.getItemInHand(hand).getItem() instanceof CarvingChiselItem)
                 || player.distanceToSqr(Vec3.atCenterOf(pos)) > MAX_DISTANCE_SQR
                 || !isValid(player.level().getBlockState(pos))) {

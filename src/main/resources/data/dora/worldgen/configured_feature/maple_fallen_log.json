@@ -1,0 +1,14 @@
+{
+  "type": "dora:fallen_log",
+  "config": {
+    "to_place": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "dora:maple_log",
+        "Properties": {
+          "axis": "y"
+        }
+      }
+    }
+  }
+}
