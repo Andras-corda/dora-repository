@@ -61,7 +61,7 @@ public class ModItems {
             .food(new FoodProperties.Builder().nutrition(6).saturationMod(1.2F).build())));
 
     public static final RegistryObject<Item> ICE_AXE
-            = ITEMS.register("ice_axe", () -> new IceAxeItem(60, new Item.Properties()));
+            = ITEMS.register("ice_axe", () -> new IceAxeItem(365, new Item.Properties()));
 
     public static final RegistryObject<Item> CINNAMON_STICK
             = ITEMS.register("cinnamon_stick", () -> new Item(new Item.Properties()));

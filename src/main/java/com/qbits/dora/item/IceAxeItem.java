@@ -30,8 +30,8 @@ import net.minecraftforge.fml.common.Mod;
 public class IceAxeItem extends DiggerItem {
     private static final int MAX_DURATION_TICKS = 100; // 5s
     private static final int MAX_DISTANCE = 2;
-    private static final float JUMP_POWER = 0.42f;
-    private static final int COOLDOWN_DURATION = 10;
+    private static final float JUMP_POWER = 0.53f;
+    private static final int COOLDOWN_DURATION = 8;
 
     public IceAxeItem(int durability, Properties properties) {
         super(2.5F, -1F, Tiers.IRON, ModTags.ICE_AXE_USABLE, properties.durability(durability));
