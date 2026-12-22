@@ -4,7 +4,7 @@
   "group": "hanging_sign",
   "key": {
     "#": {
-      "item": "dora:stripped_frozen_log"
+      "item": "dora:frozen_planks"
     },
     "X": {
       "item": "minecraft:chain"
