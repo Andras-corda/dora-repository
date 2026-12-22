@@ -273,6 +273,44 @@ public class ModBlocks {
             return false;
         }
     });
+    public static final RegistryObject<Block> FROZEN_SIGN = BLOCKS.register("frozen_sign", () -> new DoraStandingSignBlock(BlockBehaviour.Properties.copy(Blocks.OAK_SIGN), ModWoodTypes.FROZEN){
+        @Override
+        public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+            return false;
+        }
+    });
+    public static final RegistryObject<Block> FROZEN_WALL_SIGN = BLOCKS.register("frozen_wall_sign", () -> new DoraWallSignBlock(BlockBehaviour.Properties.copy(Blocks.OAK_WALL_SIGN).dropsLike(FROZEN_SIGN.get()), ModWoodTypes.FROZEN){
+        @Override
+        public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+            return false;
+        }
+    });
+    public static final RegistryObject<Block> FROZEN_HANGING_SIGN = BLOCKS.register("frozen_hanging_sign", () -> new DoraCeilingHangingSignBlock(BlockBehaviour.Properties.copy(Blocks.OAK_HANGING_SIGN), ModWoodTypes.FROZEN){
+        @Override
+        public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+            return false;
+        }
+    });
+    public static final RegistryObject<Block> FROZEN_WALL_HANGING_SIGN = BLOCKS.register("frozen_wall_hanging_sign", () -> new DoraWallHangingSignBlock(BlockBehaviour.Properties.copy(Blocks.OAK_WALL_HANGING_SIGN).dropsLike(FROZEN_HANGING_SIGN.get()), ModWoodTypes.FROZEN){
+        @Override
+        public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+            return false;
+        }
+    });
+    public static final RegistryObject<Block> FROZEN_TRAPDOOR = register("frozen_trapdoor", () -> new TrapDoorBlock(BlockBehaviour.Properties.copy(Blocks.OAK_TRAPDOOR), ModBlockSetTypes.FROZEN){
+        @Override
+        public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+            return false;
+        }
+    });
+    public static final RegistryObject<Block> FROZEN_DOOR = register("frozen_door", () -> new DoorBlock(BlockBehaviour.Properties.copy(Blocks.OAK_DOOR), ModBlockSetTypes.FROZEN){
+        @Override
+        public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+            return false;
+        }
+    }, block -> new DoubleHighBlockItem(block, new Item.Properties()));
+    public static final RegistryObject<FlowerPotBlock> POTTED_FROZEN_SAPLING = BLOCKS.register("potted_frozen_sapling", () -> new FlowerPotBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, FROZEN_SAPLING, BlockBehaviour.Properties.copy(Blocks.POTTED_OAK_SAPLING)));
+
     private static RegistryObject<Block> leaves(String name, Supplier<? extends ParticleOptions> fallingLeaf) {
         return register(name, () -> new FlammableLeavesBlock(BlockBehaviour.Properties.copy(Blocks.OAK_LEAVES)).fallingLeaves(fallingLeaf));
     }

@@ -38,11 +38,18 @@ public class ModCreativeTabs {
         builder.separator("pumpkin_field");
         take(builder, remaining, ModCreativeTabs::isPumpkin);
 
+        builder.separator("winter");
+        take(builder, remaining, ModCreativeTabs::isWinter);
+
         builder.separator("spring");
         take(builder, remaining, ModCreativeTabs::isSpring);
 
         builder.separator("summer");
         take(builder, remaining, ModCreativeTabs::isSummer);
+    }
+
+    private static boolean isWinter(String name) {
+        return name.contains("frozen") || name.equals("ice_axe");
     }
 
     private static boolean isSummer(String name) {

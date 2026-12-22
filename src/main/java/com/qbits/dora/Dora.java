@@ -79,6 +79,7 @@ public class Dora {
             ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(ModBlocks.WILLOW_SAPLING.getId(), ModBlocks.POTTED_WILLOW_SAPLING);
             ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(ModBlocks.ENGLISH_OAK_SAPLING.getId(), ModBlocks.POTTED_ENGLISH_OAK_SAPLING);
             ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(ModBlocks.WISTERIA_SAPLING.getId(), ModBlocks.POTTED_WISTERIA_SAPLING);
+            ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(ModBlocks.FROZEN_SAPLING.getId(), ModBlocks.POTTED_FROZEN_SAPLING);
             ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(ModBlocks.ROUND_CACTUS.getId(), ModBlocks.POTTED_ROUND_CACTUS);
             ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(ModBlocks.ALOE_VERA.getId(), ModBlocks.POTTED_ALOE_VERA);
             ComposterBlock.COMPOSTABLES.put(ModItems.ALOE_VERA.get(), 0.3F);

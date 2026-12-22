@@ -14,6 +14,10 @@
     "dora:frozen_slab",
     "dora:frozen_stairs",
     "dora:frozen_button",
-    "dora:frozen_pressure_plate"
+    "dora:frozen_pressure_plate",
+    "dora:frozen_sign",
+    "dora:frozen_hanging_sign",
+    "dora:frozen_door",
+    "dora:frozen_trapdoor"
   ]
 }

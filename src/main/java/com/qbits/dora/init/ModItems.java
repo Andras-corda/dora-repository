@@ -151,7 +151,7 @@ public class ModItems {
             = ITEMS.register("wisteria_chest_boat", () -> new DoraBoatItem(ModEntities.WISTERIA_CHEST_BOAT, new Item.Properties()
             .stacksTo(1)));
 
-    // Wisteria Sign/Boat
+    // Willow Sign/Boat
     public static final RegistryObject<Item> WILLOW_SIGN
             = ITEMS.register("willow_sign", () -> new SignItem(new Item.Properties()
             .stacksTo(16),
@@ -169,6 +169,22 @@ public class ModItems {
 
     public static final RegistryObject<Item> WILLOW_CHEST_BOAT
             = ITEMS.register("willow_chest_boat", () -> new DoraBoatItem(ModEntities.WILLOW_CHEST_BOAT, new Item.Properties()
+            .stacksTo(1)));
+
+    // Frozen Sign/Boat
+    public static final RegistryObject<Item> FROZEN_SIGN
+            = ITEMS.register("frozen_sign", () -> new SignItem(new Item.Properties()
+            .stacksTo(16),
+            ModBlocks.FROZEN_SIGN.get(),
+            ModBlocks.FROZEN_WALL_SIGN.get()));
+
+    public static final RegistryObject<Item> FROZEN_HANGING_SIGN
+            = ITEMS.register("frozen_hanging_sign", () -> new HangingSignItem(ModBlocks.FROZEN_HANGING_SIGN.get(),
+            ModBlocks.FROZEN_WALL_HANGING_SIGN.get(),
+            new Item.Properties().stacksTo(16)));
+
+    public static final RegistryObject<Item> FROZEN_BOAT
+            = ITEMS.register("frozen_boat", () -> new DoraBoatItem(ModEntities.FROZEN_BOAT, new Item.Properties()
             .stacksTo(1)));
 
     // Drained Maple Sign/Boat
